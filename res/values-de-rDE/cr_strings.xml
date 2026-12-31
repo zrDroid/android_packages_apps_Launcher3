@@ -477,4 +477,6 @@
     <string name="page_transition_throw">Throw</string>
     <!-- Long press option of an app drawer folder -->
     <string name="all_apps_remove_folder">Remove folder</string>
+    <string name="hidden_apps_title">Apps ausblenden</string>
+    <string name="hidden_apps_summary">Apps aus der persönlichen App-Übersicht, Suche und den Vorschlägen ausblenden. Widgets bleiben verfügbar. Apps in Ordnern der App-Übersicht bleiben dort sichtbar; zum Ausblenden zuerst aus dem Ordner entfernen.</string>
 </resources>

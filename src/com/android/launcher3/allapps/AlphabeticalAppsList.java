@@ -253,9 +253,11 @@ public class AlphabeticalAppsList implements AllAppsStore.OnUpdateListener {
         mApps.clear();
         mPrivateApps.clear();
 
+        // Keep user hiding local to the drawer; the shared app model also serves widgets.
+        Set<String> hiddenApps = HiddenApps.getPackages(mActivityContext.asContext());
         // Filter against private space app that may show outside of Private Profile.
         Stream<AppInfo> appSteam = Stream.of(mAllAppsStore.getApps()).filter(
-                info -> !isPrivateSpaceApp(info));
+                info -> !isPrivateSpaceApp(info) && !HiddenApps.isHidden(info, hiddenApps));
         Stream<AppInfo> privateAppStream = Stream.of(mAllAppsStore.getApps());
 
         if (!hasSearchResults() && mItemFilter != null) {
