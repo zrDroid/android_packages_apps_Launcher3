@@ -543,4 +543,6 @@
 
     <!-- Long press option of an app drawer folder -->
     <string name="all_apps_remove_folder">Remove folder</string>
+    <string name="hidden_apps_title">Hide apps</string>
+    <string name="hidden_apps_summary">Hide personal apps from the app list, search and suggestions. Widgets remain available. Apps inside drawer folders remain available there; move them out before hiding.</string>
 </resources>

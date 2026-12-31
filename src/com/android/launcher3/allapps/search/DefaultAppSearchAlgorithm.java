@@ -25,6 +25,7 @@ import androidx.annotation.AnyThread;
 
 import com.android.launcher3.LauncherAppState;
 import com.android.launcher3.allapps.BaseAllAppsAdapter.AdapterItem;
+import com.android.launcher3.allapps.HiddenApps;
 import com.android.launcher3.model.data.AppInfo;
 import com.android.launcher3.search.SearchAlgorithm;
 import com.android.launcher3.search.SearchCallback;
@@ -33,6 +34,7 @@ import com.android.launcher3.util.LooperExecutor;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 /**
  * The default search implementation.
@@ -97,9 +99,10 @@ public class DefaultAppSearchAlgorithm implements SearchAlgorithm<AdapterItem> {
 
         int total = apps.size();
         UserManager userManager = UserManager.get(context);
+        Set<String> hiddenApps = HiddenApps.getPackages(context);
         for (int i = 0; i < total; i++) {
             AppInfo info = apps.get(i);
-            if (userManager.isQuietModeEnabled(info.user)) {
+            if (userManager.isQuietModeEnabled(info.user) || HiddenApps.isHidden(info, hiddenApps)) {
                 continue;
             }
             if (StringMatcherUtility.matches(queryTextLower, info.title.toString(), matcher)) {

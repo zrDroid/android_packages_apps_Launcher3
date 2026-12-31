@@ -38,6 +38,7 @@ import com.android.launcher3.Flags;
 import com.android.launcher3.R;
 import com.android.launcher3.allapps.FloatingHeaderRow;
 import com.android.launcher3.allapps.FloatingHeaderView;
+import com.android.launcher3.allapps.HiddenApps;
 import com.android.launcher3.anim.AlphaUpdateListener;
 import com.android.launcher3.keyboard.FocusIndicatorHelper;
 import com.android.launcher3.keyboard.FocusIndicatorHelper.SimpleFocusIndicatorHelper;
@@ -49,6 +50,7 @@ import com.android.launcher3.views.ActivityContext;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 public class PredictionRowView<T extends Context & ActivityContext>
@@ -176,9 +178,11 @@ public class PredictionRowView<T extends Context & ActivityContext>
     }
 
     private void applyPredictedApps(List<ItemInfo> items) {
+        Set<String> hiddenApps = HiddenApps.getPackages(getContext());
         mPredictedApps.clear();
         mPredictedApps.addAll(items.stream()
-                .filter(itemInfo -> itemInfo instanceof WorkspaceItemInfo)
+                .filter(itemInfo -> itemInfo instanceof WorkspaceItemInfo
+                        && !HiddenApps.isHidden(itemInfo, hiddenApps))
                 .map(itemInfo -> (WorkspaceItemInfo) itemInfo).collect(Collectors.toList()));
         applyPredictionApps();
     }
