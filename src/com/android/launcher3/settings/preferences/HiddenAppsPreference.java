@@ -38,6 +38,9 @@ import java.util.Set;
 public class HiddenAppsPreference extends MultiSelectListPreference {
     public HiddenAppsPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
+        // Unlike a single-choice preference, checkbox changes are committed only by OK.
+        setPositiveButtonText(android.R.string.ok);
+        setNegativeButtonText(android.R.string.cancel);
         // Import a former selection before AndroidX restores the persisted selection.
         HiddenApps.getPackages(context);
     }
